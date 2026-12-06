@@ -1,6 +1,11 @@
-# Ignore everything in workspace except the deployed Soundscape Mystery web app
+# Ignore everything in workspace except the deployed Soundscape Mystery web app & lightweight assets
 *
 !.gitignore
 !README.md
 !index.html
 !Game_Task4_AI_Soundscape_Mystery_U6L1.html
+!assets/
+!assets/img/
+!assets/img/*
+!assets/audio/
+!assets/audio/*
