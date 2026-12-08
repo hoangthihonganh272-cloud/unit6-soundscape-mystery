@@ -1061,7 +1061,8 @@ const AUDIO_SRC = {
   s2: "./assets/audio/sfx_c1.mp3",
   s3a: "./assets/audio/sfx_d1.mp3",
   s3b: "./assets/audio/sfx_d2.mp3",
-  s4: "./assets/audio/sfx_e1.mp3"
+  s4: "./assets/audio/sfx_e1.mp3",
+  ex: "./assets/audio/sfx_ex.mp3"
 };
 
 function fnv1aHex(str) {
@@ -2544,39 +2545,13 @@ function playExampleSound() {
   const btn = document.getElementById("demoPlayBtn");
   if (btn) { btn.classList.add("is-playing"); btn.textContent = "⏹ PLAYING EXAMPLE..."; }
 
-  const ctx = getAudioCtx();
-  const t0 = ctx.currentTime;
-  // Playful bubbling beaker + gentle chime for "science lab"
-  [0.1, 0.35, 0.6, 0.95, 1.2, 1.5, 1.85, 2.1].forEach((offset, i) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    const base = 240 + (i % 4) * 75;
-    o.type = "sine";
-    o.frequency.setValueAtTime(base, t0 + offset);
-    o.frequency.exponentialRampToValueAtTime(base * 2.1, t0 + offset + 0.14);
-    g.gain.setValueAtTime(0.001, t0 + offset);
-    g.gain.linearRampToValueAtTime(0.22, t0 + offset + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + offset + 0.16);
-    o.connect(g).connect(ctx.destination);
-    o.start(t0 + offset); o.stop(t0 + offset + 0.18);
-    activeNodes.push(o, g);
-  });
-  [2.4, 2.58, 2.76].forEach((ct, i) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "triangle";
-    o.frequency.setValueAtTime([523.25, 659.25, 783.99][i], t0 + ct);
-    g.gain.setValueAtTime(0.001, t0 + ct);
-    g.gain.linearRampToValueAtTime(0.2, t0 + ct + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + ct + 0.38);
-    o.connect(g).connect(ctx.destination);
-    o.start(t0 + ct); o.stop(t0 + ct + 0.4);
-    activeNodes.push(o, g);
-  });
+  playClipKey("ex", 1.0);
 
   activeTimers.push(setTimeout(() => {
-    isPlayingSignal = false;
+    stopSignalPlayback();
     const b = document.getElementById("demoPlayBtn");
-    if (b) { b.classList.remove("is-playing"); b.textContent = "🔊 PLAY EXAMPLE SOUND (3.2s)"; }
-  }, 3200));
+    if (b) { b.classList.remove("is-playing"); b.textContent = "🔊 PLAY EXAMPLE SOUND (3.8s)"; }
+  }, 3850));
 }
 
 function triggerDemoFreeze(btnEl) {
@@ -2593,7 +2568,7 @@ function triggerDemoFreeze(btnEl) {
 }
 
 function demoGuessPlace(place, btnEl) {
-  if (place === "science lab") {
+  if (place === "music room") {
     stopSignalPlayback();
     sfxPop();
     demoStep = 2;
@@ -2604,7 +2579,7 @@ function demoGuessPlace(place, btnEl) {
 }
 
 function demoGuessSentence(num, btnEl) {
-  if (num === 1) {
+  if (num === 2) {
     sfxUnlock();
     demoStep = 3;
     renderHowToExample();
@@ -2627,7 +2602,7 @@ function renderHowToExample() {
       <div style="text-align:center; display:flex; flex-direction:column; gap:10px;">
         <div style="font-size:17px; font-weight:900; color:#0f172a;">🔒 Which school place is making this sample sound?</div>
         <div>
-          <button class="play-big-btn" id="demoPlayBtn" onclick="playExampleSound()">🔊 PLAY EXAMPLE SOUND (3.2s)</button>
+          <button class="play-big-btn" id="demoPlayBtn" onclick="playExampleSound()">🔊 PLAY EXAMPLE SOUND (3.8s)</button>
         </div>
         <div class="word-bank">
           <button class="word-btn" onclick="demoGuessPlace('classroom', this)"><span>🏫</span><span>classroom</span></button>
@@ -2638,7 +2613,7 @@ function renderHowToExample() {
   } else if (demoStep === 2) {
     bodyHtml = `
       <div class="step-banner step2">
-        <span>EXAMPLE · STEP 2 OF 2 · PLACE: SCIENCE LAB → MATCH SENTENCE!</span>
+        <span>EXAMPLE · STEP 2 OF 2 · PLACE: MUSIC ROOM → MATCH SENTENCE!</span>
         <span>Spot the clue!</span>
       </div>
       <div class="sentence-match-list">
@@ -2648,7 +2623,7 @@ function renderHowToExample() {
         </button>
         <button class="match-card" onclick="demoGuessSentence(2, this)">
           <span class="num-badge">2</span>
-          <span>Students <span class="clue-span" style="background:#fef08a;">sing and play the guitar</span> in the <span class="blank-slot">___________</span> every Friday.</span>
+          <span>Students <span class="clue-span" style="background:#fef08a;">sing and play the piano</span> in the <span class="blank-slot">___________</span> every Friday.</span>
         </button>
       </div>`;
   } else {
@@ -2658,11 +2633,11 @@ function renderHowToExample() {
         <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="resetHowToExample()">↺ Try Example Again</button>
       </div>
       <div class="demo-solved-wrap">
-        <img src="./assets/img/science_lab.jpg" alt="Science lab" />
+        <div style="width:110px; height:84px; border-radius:12px; border:2px solid #16a34a; background:linear-gradient(135deg,#e0f2fe,#fef3c7); display:flex; align-items:center; justify-content:center; font-size:38px; flex-shrink:0;">🎹</div>
         <div style="flex:1; min-width:220px;">
-          <div style="font-size:13px; font-weight:900; color:#15803d; margin-bottom:4px;">EXAMPLE ANSWER: SCIENCE LAB</div>
+          <div style="font-size:13px; font-weight:900; color:#15803d; margin-bottom:4px;">EXAMPLE ANSWER: MUSIC ROOM</div>
           <div style="font-size:17px; font-weight:800; color:#0f172a; line-height:1.45;">
-            We <span class="clue-span" style="background:#fef08a;">do science experiments</span> in the <span class="blank-slot filled">science lab</span> on Mondays.
+            Students <span class="clue-span" style="background:#fef08a;">sing and play the piano</span> in the <span class="blank-slot filled">music room</span> every Friday.
           </div>
           <div style="font-size:12.5px; font-weight:700; color:#475569; margin-top:4px;">Great job! Wait for your teacher to start the real 5-sound race!</div>
         </div>
@@ -2676,7 +2651,7 @@ function renderHowToExample() {
       <div style="font-size:14px; font-weight:800; color:#bae6fd;">In the real race, your tablet freezes for 3 seconds! Try again!</div>
     </div>
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-      <span style="font-size:14px; font-weight:900; color:#0369a1;">🧪 PRACTICE EXAMPLE (NOT IN THE REAL RACE)</span>
+      <span style="font-size:14px; font-weight:900; color:#0369a1;">🎵 PRACTICE EXAMPLE (NOT IN THE REAL RACE)</span>
       <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="resetHowToExample()">↺ Reset Example</button>
     </div>
     ${bodyHtml}`;
