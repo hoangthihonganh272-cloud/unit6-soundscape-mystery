@@ -666,10 +666,38 @@
   .prep-item .prep-num { display: inline-block; width: 25px; height: 25px; line-height: 25px; text-align: center; border-radius: 50%; background: #2563eb; color: #fff; font-size: 13.5px; margin-right: 8px; }
   .audio-cfg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 11px; flex-wrap: wrap; }
 
+  /* How to Play & Interactive Example */
+  .howto-rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .howto-rule-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px; padding: 12px;
+    display: flex; flex-direction: column; gap: 6px; text-align: left;
+  }
+  .howto-rule-card.c1 { background: #eff6ff; border-color: #93c5fd; }
+  .howto-rule-card.c2 { background: #fefce8; border-color: #fde047; }
+  .howto-rule-card.c3 { background: #f0fdf4; border-color: #86efac; }
+  .howto-rule-card.c4 { background: #fef2f2; border-color: #fca5a5; }
+  .howto-num {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900;
+    color: #0f172a; text-transform: uppercase;
+  }
+  .howto-desc { font-size: 13px; font-weight: 700; color: #334155; line-height: 1.4; }
+  .demo-stage {
+    position: relative; overflow: hidden; background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 100%);
+    border: 2.5px solid #38bdf8; border-radius: 18px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .demo-solved-wrap {
+    display: flex; align-items: center; gap: 14px; background: #f0fdf4; border: 2px solid #22c55e;
+    border-radius: 15px; padding: 12px; flex-wrap: wrap;
+  }
+  .demo-solved-wrap img {
+    width: 120px; height: 86px; object-fit: cover; border-radius: 11px; border: 2px solid #16a34a; flex-shrink: 0;
+  }
+
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
   @media (max-width: 900px) {
-    .race-top-grid, .lanes-grid, .stage-grid, .launcher-grid, .bridge-places, .timetable-bridge, .team-slot-grid { grid-template-columns: 1fr; }
+    .race-top-grid, .lanes-grid, .stage-grid, .launcher-grid, .bridge-places, .timetable-bridge, .team-slot-grid, .howto-rules-grid { grid-template-columns: 1fr; }
     .word-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
@@ -721,6 +749,7 @@
 
     <div class="tools-bar">
       <span class="sync-pill offline" id="syncStatusPill">🟡 Offline Ready</span>
+      <button class="btn btn-blue" onclick="openHowToPlayModal()">📘 How to Play</button>
       <button class="btn btn-amber teacher-only" onclick="openReviewModal()">📋 Key</button>
       <button class="btn btn-ghost teacher-only" onclick="openGuideModal()">📖 Setup Tablet</button>
       <button class="btn btn-ghost teacher-only" onclick="openAudioModal()">⚙️ Audio</button>
@@ -753,7 +782,10 @@
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px; color:#cbd5e1;">
           <span>Mỗi Đội có <strong>2 máy (A &amp; B)</strong> · Đội về đích khi <strong>cả 2 máy cùng xong 5/5</strong>!</span>
-          <button class="btn btn-green" onclick="openBridgeModal()">🔓 Bridge to Task 5 →</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-amber" onclick="openHowToPlayModal()">📘 How to Play &amp; Example</button>
+            <button class="btn btn-green" onclick="openBridgeModal()">🔓 Bridge to Task 5 →</button>
+          </div>
         </div>
       </div>
 
@@ -922,22 +954,53 @@
   </div>
 </div>
 
+<!-- MODAL: HOW TO PLAY & INTERACTIVE EXAMPLE (100% ENGLISH, ZERO TASK 4 SPOILERS) -->
+<div class="modal-backdrop" id="howToPlayModal">
+  <div class="modal-box" style="max-width:940px;">
+    <div class="modal-head">
+      <h2>📘 How to Play &amp; Interactive Example</h2>
+      <button class="btn btn-dark" onclick="closeHowToPlayModal()">Got it! Close ✕</button>
+    </div>
+
+    <div class="howto-rules-grid">
+      <div class="howto-rule-card c1">
+        <div class="howto-num">🚪 1. Join &amp; Wait</div>
+        <div class="howto-desc">Pick your <strong>Team (1–4)</strong> and <strong>Tablet (A or B)</strong>. Wait for your teacher to start the <strong>3-2-1-GO!</strong> countdown.</div>
+      </div>
+      <div class="howto-rule-card c2">
+        <div class="howto-num">🎧 2. Step 1: Listen</div>
+        <div class="howto-desc">Keep your books <strong>CLOSED</strong>! Press <strong>PLAY SOUND</strong>, listen carefully, and tap the matching school place.</div>
+      </div>
+      <div class="howto-rule-card c3">
+        <div class="howto-num">📖 3. Step 2: Match</div>
+        <div class="howto-desc">Open your book (<strong>p. 61, Task 4</strong>). Spot the clue words and choose the matching sentence!</div>
+      </div>
+      <div class="howto-rule-card c4">
+        <div class="howto-num">🏆 4. Team Rules</div>
+        <div class="howto-desc">Wrong tap = <strong>❄️ 3-second freeze!</strong> Your team wins when <strong>BOTH Tablet A &amp; Tablet B</strong> finish 5/5!</div>
+      </div>
+    </div>
+
+    <div class="demo-stage" id="howToDemoStage"></div>
+  </div>
+</div>
+
 <!-- MODAL: SETUP TABLET GUIDE -->
 <div class="modal-backdrop" id="guideModal">
   <div class="modal-box" style="max-width:760px;">
     <div class="modal-head">
-      <h2>📖 Hướng dẫn cho 4 Team quét QR thi đấu</h2>
+      <h2>📖 Hướng dẫn cho 4 Team (8 máy) quét QR thi đấu</h2>
       <button class="btn btn-dark" onclick="closeModal('guideModal')">Close ✕</button>
     </div>
     <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; line-height:1.55; color:#1e293b;">
       <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px;">
-        <strong>Bước 1 (Quét QR vào phòng thi):</strong><br/>
-        • Trên máy chiếu (Teacher Race Board), các máy tính bảng của Team 1–4 chỉ cần <strong>mở Camera quét mã QR</strong> → tự động vào thẳng phòng thi ở chế độ Học sinh (đã khóa sạch đáp án &amp; bảng GV).
+        <strong>Bước 1 (Quét QR vào Phòng chờ):</strong><br/>
+        • Trên máy chiếu (Teacher Race Board), 8 máy tính bảng (mỗi Đội 2 máy A &amp; B) mở Camera quét mã QR → tự động vào phòng chờ ở chế độ Học sinh (đã khóa sạch đáp án &amp; bảng GV).
       </div>
       <div style="background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:12px;">
-        <strong>Bước 2 (Phát lệnh đua &amp; Dự phòng Offline):</strong><br/>
-        • Khi GV bấm <strong>🚀 START RACE</strong>, cả 4 tablet tự động bắt đầu tính giờ, bảng xếp hạng trên màn chiếu tự nhảy real-time.<br/>
-        • <em>Nếu Wi-Fi yếu:</em> 4 đội bấm nút <strong>START NOW</strong> ngay khi GV hô <em>"3, 2, 1, GO!"</em>; xong giơ tablet lên để GV bấm <strong>🏁 Mark Finish</strong>!
+        <strong>Bước 2 (Chờ đủ 8/8 máy &amp; Đếm ngược 3-2-1-GO!):</strong><br/>
+        • Khi thanh Phòng chờ báo đủ <strong>8 / 8 máy đã vào</strong>, GV bấm nút <strong>BẮT ĐẦU</strong> → cả 8 tablet cùng đếm ngược 3-2-1 rồi mở đề thi cùng lúc.<br/>
+        • Đội thắng được tính khi <strong>cả Máy A và Máy B</strong> của đội đó đều hoàn thành 5/5 câu!
       </div>
     </div>
   </div>
@@ -1680,6 +1743,7 @@ function regenerateRoom() {
 }
 
 function runCountdownOverlay(onDone) {
+  closeHowToPlayModal();
   const ov = document.getElementById("countdownOverlay");
   const numEl = document.getElementById("countdownNum");
   const subEl = document.getElementById("countdownSub");
@@ -1981,6 +2045,7 @@ function setTabletRoom(val) {
 
 function startTabletRaceNow() {
   if (tabStarted) return;
+  closeHowToPlayModal();
   tabStarted = true;
   tabStartTs = performance.now();
   sfxPop();
@@ -2107,6 +2172,7 @@ function renderTabletUI() {
         <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
           <span style="font-size:13.5px; font-weight:800; color:#475569;">Room Code:</span>
           <input class="host-input" style="width:110px; text-align:center; font-size:17px; font-weight:900; user-select:text;" value="${roomCode}" onchange="setTabletRoom(this.value)" />
+          <button class="btn btn-amber" onclick="openHowToPlayModal()">📘 How to Play &amp; Try Example!</button>
         </div>
         <div class="team-slot-grid">
           ${TEAM_META.map((tm, t) => {
@@ -2158,7 +2224,10 @@ function renderTabletUI() {
           Giữ sách đóng nhé! Khi đủ các nhóm và Giáo viên bấm Bắt đầu trên màn chiếu, tất cả máy sẽ cùng đếm ngược <strong>3-2-1-GO!</strong> rồi mới mở câu hỏi.<br/>
           <strong>⚠️ Chú ý:</strong> Mỗi lần chọn sai bị đóng băng <strong>3 giây</strong>!
         </p>
-        <button class="btn btn-ghost" onclick="leaveTabletSlot()">← Đổi Đội / Máy khác</button>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-blue" style="padding:10px 18px; font-size:14.5px;" onclick="openHowToPlayModal()">📘 How to Play &amp; Try Example!</button>
+          <button class="btn btn-ghost" onclick="leaveTabletSlot()">← Đổi Đội / Máy khác</button>
+        </div>
       </div>`;
     return;
   }
@@ -2445,6 +2514,173 @@ function renderReviewList() {
 }
 function toggleReviewAnswers() { reviewShowAnswers = !reviewShowAnswers; renderReviewList(); }
 function openGuideModal() { requireTeacher(() => document.getElementById("guideModal").classList.add("open")); }
+
+// ===================== HOW TO PLAY & INTERACTIVE EXAMPLE (100% ENGLISH, NO TASK 4 SPOILERS) =====================
+let demoStep = 1; // 1 = listen & pick place, 2 = match sentence, 3 = solved
+let demoFreezeTimer = null;
+
+function openHowToPlayModal() {
+  resetHowToExample();
+  document.getElementById("howToPlayModal").classList.add("open");
+}
+
+function closeHowToPlayModal() {
+  clearTimeout(demoFreezeTimer);
+  stopSignalPlayback();
+  const m = document.getElementById("howToPlayModal");
+  if (m) m.classList.remove("open");
+}
+
+function resetHowToExample() {
+  clearTimeout(demoFreezeTimer);
+  stopSignalPlayback();
+  demoStep = 1;
+  renderHowToExample();
+}
+
+function playExampleSound() {
+  stopSignalPlayback();
+  isPlayingSignal = true;
+  const btn = document.getElementById("demoPlayBtn");
+  if (btn) { btn.classList.add("is-playing"); btn.textContent = "⏹ PLAYING EXAMPLE..."; }
+
+  const ctx = getAudioCtx();
+  const t0 = ctx.currentTime;
+  // Playful bubbling beaker + gentle chime for "science lab"
+  [0.1, 0.35, 0.6, 0.95, 1.2, 1.5, 1.85, 2.1].forEach((offset, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    const base = 240 + (i % 4) * 75;
+    o.type = "sine";
+    o.frequency.setValueAtTime(base, t0 + offset);
+    o.frequency.exponentialRampToValueAtTime(base * 2.1, t0 + offset + 0.14);
+    g.gain.setValueAtTime(0.001, t0 + offset);
+    g.gain.linearRampToValueAtTime(0.22, t0 + offset + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + offset + 0.16);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0 + offset); o.stop(t0 + offset + 0.18);
+    activeNodes.push(o, g);
+  });
+  [2.4, 2.58, 2.76].forEach((ct, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime([523.25, 659.25, 783.99][i], t0 + ct);
+    g.gain.setValueAtTime(0.001, t0 + ct);
+    g.gain.linearRampToValueAtTime(0.2, t0 + ct + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + ct + 0.38);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0 + ct); o.stop(t0 + ct + 0.4);
+    activeNodes.push(o, g);
+  });
+
+  activeTimers.push(setTimeout(() => {
+    isPlayingSignal = false;
+    const b = document.getElementById("demoPlayBtn");
+    if (b) { b.classList.remove("is-playing"); b.textContent = "🔊 PLAY EXAMPLE SOUND (3.2s)"; }
+  }, 3200));
+}
+
+function triggerDemoFreeze(btnEl) {
+  sfxWrong();
+  if (btnEl) { btnEl.classList.remove("shake"); void btnEl.offsetWidth; btnEl.classList.add("shake"); }
+  const ov = document.getElementById("demoFreezeOverlay");
+  if (!ov) return;
+  ov.classList.add("show");
+  clearTimeout(demoFreezeTimer);
+  demoFreezeTimer = setTimeout(() => {
+    const cur = document.getElementById("demoFreezeOverlay");
+    if (cur) cur.classList.remove("show");
+  }, 1400);
+}
+
+function demoGuessPlace(place, btnEl) {
+  if (place === "science lab") {
+    stopSignalPlayback();
+    sfxPop();
+    demoStep = 2;
+    renderHowToExample();
+  } else {
+    triggerDemoFreeze(btnEl);
+  }
+}
+
+function demoGuessSentence(num, btnEl) {
+  if (num === 1) {
+    sfxUnlock();
+    demoStep = 3;
+    renderHowToExample();
+  } else {
+    triggerDemoFreeze(btnEl);
+  }
+}
+
+function renderHowToExample() {
+  const host = document.getElementById("howToDemoStage");
+  if (!host) return;
+
+  let bodyHtml = "";
+  if (demoStep === 1) {
+    bodyHtml = `
+      <div class="step-banner step1">
+        <span>EXAMPLE · STEP 1 OF 2 · LISTEN FIRST (BOOKS CLOSED!)</span>
+        <span>Try tapping wrong or right!</span>
+      </div>
+      <div style="text-align:center; display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:17px; font-weight:900; color:#0f172a;">🔒 Which school place is making this sample sound?</div>
+        <div>
+          <button class="play-big-btn" id="demoPlayBtn" onclick="playExampleSound()">🔊 PLAY EXAMPLE SOUND (3.2s)</button>
+        </div>
+        <div class="word-bank">
+          <button class="word-btn" onclick="demoGuessPlace('classroom', this)"><span>🏫</span><span>classroom</span></button>
+          <button class="word-btn" onclick="demoGuessPlace('science lab', this)"><span>🧪</span><span>science lab</span></button>
+          <button class="word-btn" onclick="demoGuessPlace('music room', this)"><span>🎵</span><span>music room</span></button>
+        </div>
+      </div>`;
+  } else if (demoStep === 2) {
+    bodyHtml = `
+      <div class="step-banner step2">
+        <span>EXAMPLE · STEP 2 OF 2 · PLACE: SCIENCE LAB → MATCH SENTENCE!</span>
+        <span>Spot the clue!</span>
+      </div>
+      <div class="sentence-match-list">
+        <button class="match-card" onclick="demoGuessSentence(1, this)">
+          <span class="num-badge">1</span>
+          <span>We <span class="clue-span" style="background:#fef08a;">do science experiments</span> in the <span class="blank-slot">___________</span> on Mondays.</span>
+        </button>
+        <button class="match-card" onclick="demoGuessSentence(2, this)">
+          <span class="num-badge">2</span>
+          <span>Students <span class="clue-span" style="background:#fef08a;">sing and play the guitar</span> in the <span class="blank-slot">___________</span> every Friday.</span>
+        </button>
+      </div>`;
+  } else {
+    bodyHtml = `
+      <div class="step-banner done">
+        <span>✅ EXAMPLE COMPLETE! YOU ARE READY TO RACE!</span>
+        <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="resetHowToExample()">↺ Try Example Again</button>
+      </div>
+      <div class="demo-solved-wrap">
+        <img src="./assets/img/science_lab.jpg" alt="Science lab" />
+        <div style="flex:1; min-width:220px;">
+          <div style="font-size:13px; font-weight:900; color:#15803d; margin-bottom:4px;">EXAMPLE ANSWER: SCIENCE LAB</div>
+          <div style="font-size:17px; font-weight:800; color:#0f172a; line-height:1.45;">
+            We <span class="clue-span" style="background:#fef08a;">do science experiments</span> in the <span class="blank-slot filled">science lab</span> on Mondays.
+          </div>
+          <div style="font-size:12.5px; font-weight:700; color:#475569; margin-top:4px;">Great job! Wait for your teacher to start the real 5-sound race!</div>
+        </div>
+      </div>`;
+  }
+
+  host.innerHTML = `
+    <div class="penalty-overlay" id="demoFreezeOverlay">
+      <div style="font-size:40px;">❄️</div>
+      <div style="font-size:20px; font-weight:900; color:#fca5a5;">WRONG TAP!</div>
+      <div style="font-size:14px; font-weight:800; color:#bae6fd;">In the real race, your tablet freezes for 3 seconds! Try again!</div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:14px; font-weight:900; color:#0369a1;">🧪 PRACTICE EXAMPLE (NOT IN THE REAL RACE)</span>
+      <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="resetHowToExample()">↺ Reset Example</button>
+    </div>
+    ${bodyHtml}`;
+}
 function openAudioModal() {
   requireTeacher(() => {
     document.getElementById("audioCfgList").innerHTML = teacherSecret.signals.map((s, idx) => `
